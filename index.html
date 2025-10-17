@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Table</title>
+</head>
+
+<body>
+    <table id="dtable">
+        <thead>
+            <tr>
+                <th> Name</th>
+                <th> Email</th>
+                <th> Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="text" name="name[]"></td>
+                <td><input type="text" email="email[]"></td>
+                <td><button type="button" onclick="removerow(this)">Remove</button></td>
+            </tr>
+        </tbody>
+    </table>
+    <button type="button" onclick="addrow()">Add Row</button>
+
+    <script>
+        //addrow functiondefinition
+        function addrow() {
+            // .getElementById("dtable"):connect to dynamic table with id dtable
+            // .getElementByTagName('tbody'):in the table we are adding row to the 
+            /* .getElementByTagName('tbody')[0]: in the table body we are considering first row([0] index) */
+
+            var table = document.getElementById("dtable").getElementsByTagName('tbody')[0];
+
+            //creating structure of the row with 3 cells
+            var newRow = table.insertRow(table.rows.length);
+
+            /* cell: first row 1 column cell 2: first row and 2nd column cell3: first row and 3rd column*/
+            var cell1 = newRow.insertCell(0); //cell1: to store the name
+            var cell2 = newRow.insertCell(1); //cell2: to store the email
+            var cell3 = newRow.insertCell(2); //cell3: to store the remove button
+            cell1.innerHTML = '<input type="text" name="name[]">';
+            cell2.innerHTML = '<input type="email" name="email[]">';
+            cell3.innerHTML = '<button type= "button" onclick="removerow(this)">Remove</button></td>';
+
+        }
+        //remove funtion definition
+        function removerow(button) {
+
+            var selectrow = button.parentNode.parentNode;
+            selectrow.parentNode.removeChild(selectrow);
+        }
+    </script>
+</body>
+
+</html>
